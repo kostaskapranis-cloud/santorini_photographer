@@ -132,7 +132,7 @@ textarea{min-height:90px;resize:vertical}
 input[type=date]{color-scheme:dark}
 .out{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .book .btn:hover{background:#f2ebe2;color:var(--deep)}
-.book .btn.fill{background:#a9603f;border-color:#a9603f}.book .btn.fill:hover{background:#f2ebe2;border-color:#f2ebe2;color:var(--deep)}
+.book .btn.fill{background:#94512f;border-color:#94512f}.book .btn.fill:hover{background:#f2ebe2;border-color:#f2ebe2;color:var(--deep)}
 .ok{font-size:14px;color:#cdbfb1}
 footer.site{background:var(--deep);color:#b8a798;border-top:1px solid #4e3f35;padding:36px max(5vw,18px);font-size:14px}
 footer.site .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
