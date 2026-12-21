@@ -63,27 +63,27 @@
  <div class="in"><h3>Extraordinary Casual</h3><span class="sub">Your Santorini, together</span><div class="price">€100<small>per guest · min. 2 guests</small></div>
  <p>A relaxed, elegant session for couples, honeymooners, families and friends. Minimum €200 (2 guests). Children up to 16 join free.</p>
  <div class="meta">1 hour · 60–70 edited photos</div>
- <a class="btn" href="#book" data-pk="casual">Book this session</a><a class="more-link" href="couples-photoshoot-santorini/">See details</a></div></article><article class="card">
+ <a class="btn" href="#book" data-pk="casual">Book this session</a><a class="more-link" href="couples-photoshoot-santorini/" aria-label="See details: Extraordinary Casual">See details</a></div></article><article class="card">
  <figure><img src="img/h/proposal-ig-800.webp" srcset="img/h/proposal-ig-800.webp 800w, img/h/proposal-ig.webp 1600w" sizes="(max-width:760px) 50vw, 280px" width="1067" height="1600" alt="The Proposal photoshoot in Santorini" loading="lazy" style="object-position:50% 70%"></figure>
  <div class="in"><h3>The Proposal</h3><span class="sub">A promise in pictures</span><div class="price">€250<small>for two</small></div>
  <p>Your love story in candid moments and picturesque settings: the question, the yes and your first photos together.</p>
  <div class="meta">1 hour · 70 edited photos</div>
- <a class="btn" href="#book" data-pk="proposal">Book this session</a><a class="more-link" href="proposal-photographer-santorini/">See details</a></div></article><article class="card">
+ <a class="btn" href="#book" data-pk="proposal">Book this session</a><a class="more-link" href="proposal-photographer-santorini/" aria-label="See details: The Proposal">See details</a></div></article><article class="card">
  <figure><img src="img/h/flying-img-6312-800.webp" srcset="img/h/flying-img-6312-800.webp 800w, img/h/flying-img-6312.webp 1600w" sizes="(max-width:760px) 50vw, 280px" width="1067" height="1600" alt="Flying Dress photoshoot in Santorini" loading="lazy" style="object-position:50% 45%"></figure>
  <div class="in"><h3>Flying Dress</h3><span class="sub">Silk, wind and the Aegean</span><div class="price"><small class="from">from</small>€200<small>per guest</small></div>
  <p>The iconic Santorini portrait: fabric dancing in the wind high above the caldera. Dress and assistant included.</p>
  <div class="meta">1 hour or 1 hour 30 min · 80–140 edited photos</div>
- <a class="btn" href="#book" data-pk="flying">Book this session</a><a class="more-link" href="flying-dress-photoshoot-santorini/">See details</a></div></article><article class="card">
+ <a class="btn" href="#book" data-pk="flying">Book this session</a><a class="more-link" href="flying-dress-photoshoot-santorini/" aria-label="See details: Flying Dress">See details</a></div></article><article class="card">
  <figure><img src="img/h/solo-image00012-800.webp" srcset="img/h/solo-image00012-800.webp 800w, img/h/solo-image00012.webp 1600w" sizes="(max-width:760px) 50vw, 280px" width="1067" height="1600" alt="Solo Muse photoshoot in Santorini" loading="lazy" style="object-position:50% 40%"></figure>
  <div class="in"><h3>Solo Muse</h3><span class="sub">Your light, your story</span><div class="price">€130<small>per person</small></div>
  <p>A portrait session built around one person at a time. Booking with a friend? You each get your own solo shoot.</p>
  <div class="meta">1 hour · 40–50 edited photos per person</div>
- <a class="btn" href="#book" data-pk="solo">Book this session</a><a class="more-link" href="solo-photoshoot-santorini/">See details</a></div></article><article class="card">
+ <a class="btn" href="#book" data-pk="solo">Book this session</a><a class="more-link" href="solo-photoshoot-santorini/" aria-label="See details: Solo Muse">See details</a></div></article><article class="card">
  <figure><img src="img/h/wedding-dsc09333-800.webp" srcset="img/h/wedding-dsc09333-800.webp 800w, img/h/wedding-dsc09333.webp 1600w" sizes="(max-width:760px) 50vw, 280px" width="1067" height="1600" alt="Ever After photoshoot in Santorini" loading="lazy" style="object-position:50% 50%"></figure>
  <div class="in"><h3>Ever After</h3><span class="sub">Where forever begins</span><div class="price">€500<small></small></div>
  <p>An unhurried after-wedding session on the caldera. No schedule, no guests: just the two of you, the dress and the view.</p>
  <div class="meta">2 hours · 80 edited photos</div>
- <a class="btn" href="#book" data-pk="ever">Book this session</a><a class="more-link" href="after-wedding-photoshoot-santorini/">See details</a></div></article></div>
+ <a class="btn" href="#book" data-pk="ever">Book this session</a><a class="more-link" href="after-wedding-photoshoot-santorini/" aria-label="See details: Ever After">See details</a></div></article></div>
   <p class="note depo">Book with a 30% deposit · the rest is paid on the day · free cancellation up to 7 days before</p>
   <div class="extras">
     <div><h3>Make it extra special</h3><p>Add candles, flowers, champagne or a video of your session to any package. Unedited originals in RAW format are available for €40.</p></div>
@@ -235,7 +235,7 @@ $("pk").innerHTML=PK.map(p=>`<article class="card">
  <div class="in"><h3>${esc(p.name)}</h3>${p.sub?`<span class="sub">${esc(p.sub)}</span>`:""}<div class="price">${p.from?"<small class=\"from\">from</small>":""}${esc(p.price)}<small>${esc(p.unit)}</small></div>
  <p>${esc(p.text)}</p>
  <div class="meta">${esc(p.dur)} · ${esc(p.photos)}</div>
- <a class="btn" href="#book" data-pk="${p.id}">Book this session</a><a class="more-link" href="${URLS[p.id]}">See details</a></div></article>`).join("");
+ <a class="btn" href="#book" data-pk="${p.id}">Book this session</a><a class="more-link" href="${URLS[p.id]}" aria-label="See details: ${esc(p.name)}">See details</a></div></article>`).join("");
 
 $("gal").innerHTML=GAL.map(([f,a,t],i)=>`<button type="button"${t?' class="tall"':""} data-i="${i}" aria-label="Open photo: ${esc(a)}"><img src="img/${f}-800.webp" srcset="img/${f}-800.webp 800w, img/${f}.webp 1600w" sizes="(max-width:700px) 50vw, 400px" alt="${esc(a)}" loading="lazy"></button>`).join("");
 const lb=$("lb"),li=$("lbImg");let cur=0;
