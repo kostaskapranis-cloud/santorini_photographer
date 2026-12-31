@@ -233,3 +233,5 @@ footer.site .legalline a{color:#d8cbbd}
 .gcard b{font-weight:400;color:var(--clay);font-size:14px;letter-spacing:.04em;margin-top:6px}.gcard:hover h3{color:var(--clay)}
 
 .xtras{display:grid;gap:10px;font-size:14px;color:#cdbfb1}.xchips{display:flex;flex-wrap:wrap;gap:8px}.xchip{display:inline-flex;align-items:center;gap:8px;border:1px solid #6f5e52;border-radius:999px;padding:8px 14px;cursor:pointer;color:#f7f1ea;font-size:14px}.xchip input{width:auto;min-height:0;margin:0;accent-color:#e0a985}.xchip:has(input:checked){border-color:#e0a985;background:rgba(224,169,133,.14)}
+
+[hidden]{display:none!important}.tot{border-top:1px solid #6f5e52;padding-top:14px;display:grid;gap:4px}.tot b{font:400 22px Jost,sans-serif;color:#e0a985}.tot small{color:#cdbfb1;font-size:13px;line-height:1.5}

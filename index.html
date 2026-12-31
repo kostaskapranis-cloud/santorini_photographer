@@ -148,12 +148,12 @@
     </div>
   </div>
   <form id="f" novalidate>
-    <label class="full">Package<select id="pkg"><option value="casual">Extraordinary Casual (€100)</option><option value="proposal">The Proposal (€250)</option><option value="flying">Flying Dress · 1 hour (€200)</option><option value="flying90">Flying Dress · 1 hour 30 min (€300)</option><option value="solo">Solo Muse (€130)</option><option value="ever">Ever After (€500)</option><option value="custom">Custom request</option></select></label>
+    <label class="full">Package<select id="pkg"><option value="casual">Extraordinary Casual · €100 per guest</option><option value="proposal">The Proposal · €250 for two</option><option value="flying">Flying Dress · 1 hour · €200 per guest</option><option value="flying90">Flying Dress · 1 hour 30 min · €300 per guest</option><option value="solo">Solo Muse · €130 per guest</option><option value="ever">Ever After · €500 for two</option><option value="custom">Custom request</option></select></label>
     <label>Date<input id="date" type="date"></label>
     <label>Time of day<select id="time"><option>Sunrise</option><option>Morning</option><option>Afternoon</option><option selected>Golden hour / sunset</option><option>Flexible</option></select></label>
-    <label>People<input id="ppl" type="number" min="1" max="20" value="2"></label>
+    <label><span id="pplT">Adults (16+)</span><input id="ppl" type="number" min="1" max="20" value="2"></label><label id="kidsL">Children (under 16, free)<input id="kids" type="number" min="0" max="10" value="0"></label><label id="compL" hidden>Companions, not in the dress<input id="comp" type="number" min="0" max="10" value="0"></label>
     <label>Meeting point<select id="where"><option>Imerovigli</option><option>Oia</option><option>Not sure yet</option></select></label>
-    <div class="full xtras"><span>Extras (choose any)</span><div class="xchips"><label class="xchip"><input type="checkbox" name="xtra" value="Candles (€50)">Candles · €50</label><label class="xchip"><input type="checkbox" name="xtra" value="Flowers (€50)">Flowers · €50</label><label class="xchip"><input type="checkbox" name="xtra" value="Champagne (€40)">Champagne · €40</label><label class="xchip"><input type="checkbox" name="xtra" value="Video (€60)">Video · €60</label><label class="xchip"><input type="checkbox" name="xtra" value="RAW files (€40)">RAW files · €40</label></div></div>
+    <div class="full xtras"><span>Extras (choose any)</span><div class="xchips"><label class="xchip"><input type="checkbox" name="xtra" value="Candles (€50)">Candles · €50</label><label class="xchip"><input type="checkbox" name="xtra" value="Flowers (€50)">Flowers · €50</label><label class="xchip"><input type="checkbox" name="xtra" value="Champagne (€40)">Champagne · €40</label><label class="xchip"><input type="checkbox" name="xtra" value="Video (€60)">Video · €60</label><label class="xchip"><input type="checkbox" name="xtra" value="RAW files (€40)">RAW files · €40</label></div></div><div class="full tot" id="tot" aria-live="polite"></div>
     <label class="full">Your name<input id="name" autocomplete="name"></label>
     <label class="full">May we share a few of your photos on our website and social media?<select id="share"><option>Yes, happy for you to share them</option><option>Ask me after the shoot</option><option>No, please keep them private</option></select></label>
     <label class="full">Anything we should know?<textarea id="msg" placeholder="Occasion, outfit ideas, where you are staying…"></textarea></label>
@@ -249,14 +249,30 @@ $("rv").innerHTML=RV.map(r=>`<blockquote class="q"><p>“${esc(r.t)}”</p><foot
 $("faqList").innerHTML=FAQ.map(([q,a,h])=>`<details><summary>${esc(q)}</summary><p>${h?a:esc(a)}</p></details>`).join("");
 
 const BK=PK.flatMap(p=>p.opts?p.opts.map(o=>({id:o.id,name:p.name+" · "+o.label.split(" · ")[0],price:o.price})):[p]);
-const sel=$("pkg");sel.innerHTML=BK.map(p=>`<option value="${p.id}">${esc(p.name)} (${esc(p.price)})</option>`).join("")+`<option value="custom">Custom request</option>`;
+const sel=$("pkg");const PR={casual:[100,1],proposal:[250,0],flying:[200,1],flying90:[300,1],solo:[130,1],ever:[500,0]},CP={flying:80,flying90:100};
+const LBL=id=>PR[id]?"€"+PR[id][0]+(PR[id][1]?" per guest":" for two"):"";
+sel.innerHTML=BK.map(p=>`<option value="${p.id}">${esc(p.name)} · ${LBL(p.id)}</option>`).join("")+`<option value="custom">Custom request</option>`;
 const t=new Date();t.setDate(t.getDate()+1);$("date").min=t.toISOString().slice(0,10);
 const build=()=>{
  const p=BK.find(x=>x.id===sel.value);
- const pp=$("ppl");pp.min=sel.value==="casual"?2:1;
- if(sel.value==="casual"&&(+pp.value||0)<2){pp.value=2;$("ok").innerHTML='Extraordinary Casual is for 2 guests or more (minimum €200). Travelling alone? Choose <a href="#" id="toSolo">Solo Muse</a>.';const t=$("toSolo");if(t)t.onclick=e=>{e.preventDefault();sel.value="solo";pp.value=1;$("ok").textContent="";build()}}
- const L=["Hello! I'd like to book a photo shoot in Santorini.","Package: "+(p?p.name+" ("+p.price+")":"Custom request"),
-  "Date: "+($("date").value||"flexible"),"Time: "+$("time").value,"People: "+$("ppl").value,"Meeting point: "+$("where").value,"Extras: "+([...document.querySelectorAll("input[name=xtra]:checked")].map(c=>c.value).join(", ")||"none"),"Photo sharing: "+$("share").value];
+ const id=sel.value,pp=$("ppl"),kd=$("kids"),cm=$("comp");pp.min=1;
+ $("kidsL").hidden=id!=="casual";$("compL").hidden=!CP[id];if(id!=="casual")kd.value=0;if(!CP[id])cm.value=0;
+ $("pplT").textContent=id==="casual"?"Adults (16+)":CP[id]?"Guests in the dress":"Guests";
+ const ad=Math.max(1,+pp.value||1),ki=Math.max(0,+kd.value||0),co=Math.max(0,+cm.value||0);
+ if(id==="casual"&&ad+ki<2){pp.value=2;$("ok").innerHTML='Extraordinary Casual is for 2 guests or more (minimum €200). Travelling alone? Choose <a href="#" id="toSolo">Solo Muse</a>.';const t=$("toSolo");if(t)t.onclick=e=>{e.preventDefault();sel.value="solo";pp.value=1;$("ok").textContent="";build()}}
+ const xs=[...document.querySelectorAll("input[name=xtra]:checked")].map(c=>c.value),xsum=xs.reduce((s,v)=>s+(+(v.match(/€(\d+)/)||[0,0])[1]),0);
+ let tot=null,bd=[];
+ if(PR[id]){const[pr,pg]=PR[id];
+  if(id==="casual"){const n=Math.max(2,ad);tot=pr*n;bd.push((ad<2?"minimum 2 guests":ad+" adults")+" × €"+pr+" = €"+tot+(ki?" · "+ki+(ki>1?" children":" child")+" free":""))}
+  else if(pg){tot=pr*ad;bd.push(ad+(ad>1?" guests":" guest")+" × €"+pr+" = €"+tot)}
+  else{tot=pr;bd.push("€"+pr+" for two")}
+  if(co){const c=CP[id]*co;tot+=c;bd.push(co+(co>1?" companions":" companion")+" × €"+CP[id]+" = €"+c)}
+  xs.forEach(v=>bd.push(v.replace(/ \((€\d+)\)/," $1")));tot+=xsum}
+ $("tot").innerHTML=tot===null?"<b>Custom request</b><small>Tell us your idea and we will send you a quote.</small>":"<b>Estimated total: €"+tot+"</b><small>"+bd.join(" · ")+"</small><small>Deposit to confirm (30%): €"+Math.round(tot*.3)+" · the rest is paid on the day</small>";
+ const ppl=id==="casual"?ad+(ad>1?" adults":" adult")+(ki?", "+ki+(ki>1?" children":" child")+" (under 16)":""):ad+(ad>1?" guests":" guest")+(co?" + "+co+(co>1?" companions":" companion"):"");
+ const L=["Hello! I'd like to book a photo shoot in Santorini.","Package: "+(p?p.name+" ("+LBL(id)+")":"Custom request"),
+  "Date: "+($("date").value||"flexible"),"Time: "+$("time").value,"People: "+ppl,"Meeting point: "+$("where").value,"Extras: "+(xs.join(", ")||"none"),"Photo sharing: "+$("share").value];
+ if(tot!==null)L.push("Estimated total: €"+tot+" (30% deposit €"+Math.round(tot*.3)+")");
  if($("name").value.trim())L.push("Name: "+$("name").value.trim());
  if($("msg").value.trim())L.push("Notes: "+$("msg").value.trim());
  const m=L.join("\n");
